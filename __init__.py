@@ -38,11 +38,11 @@ class OBJECT_OT_absolute_move(bpy.types.Operator):
                 )
                 self.loc = obj.matrix_world @ median_local
             else:
-                self.loc = obj.matrix_world.translation.copy()
+                self.loc = obj.matrix_world @ obj.location
         else:
-            self.loc = obj.location.copy()
+            self.loc = obj.location
 
-        return context.window_manager.invoke_props_dialog(self)
+        return self.execute(context)
 
     def execute(self, context: bpy.types.Context) -> set:
         obj = context.active_object
